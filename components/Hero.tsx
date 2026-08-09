@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { profile } from "@/lib/content";
-import { ArrowDown, Linkedin, Mail } from "lucide-react";
+import { ArrowDown, Download, Linkedin, Mail } from "lucide-react";
 
 export default function Hero() {
   return (
@@ -38,6 +38,14 @@ export default function Hero() {
               >
                 <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                 Contact
+              </a>
+              <a
+                href={profile.resume}
+                download
+                className="inline-flex items-center gap-2 border border-brass-500/50 bg-brass-500/10 px-5 py-3 font-mono text-xs uppercase tracking-[0.15em] text-brass-300 transition-colors hover:bg-brass-500/20"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                Download Resume
               </a>
               <a
                 href={profile.linkedin}

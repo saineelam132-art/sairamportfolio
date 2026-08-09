@@ -1,13 +1,17 @@
+import { ArrowUpRight } from "lucide-react";
+
 export default function ProjectCard({
   title,
   status,
   description,
   tags,
+  url,
 }: {
   title: string;
   status: string;
   description: string;
   tags: string[];
+  url?: string;
 }) {
   return (
     <div className="group relative border border-graphite-700 bg-graphite-800/30 p-6 transition-colors hover:bg-graphite-800/60">
@@ -20,15 +24,29 @@ export default function ProjectCard({
       <h3 className="mt-2 font-heading text-lg font-semibold text-ink-100">{title}</h3>
       <p className="mt-3 text-sm leading-relaxed text-ink-500">{description}</p>
 
-      <div className="mt-5 flex flex-wrap gap-2">
-        {tags.map((tag) => (
-          <span
-            key={tag}
-            className="rounded-sm border border-graphite-600 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-ink-500"
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-sm border border-graphite-600 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-ink-500"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        {url && (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative z-10 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.1em] text-blueprint-400 hover:text-blueprint-300"
           >
-            {tag}
-          </span>
-        ))}
+            View Live
+            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+          </a>
+        )}
       </div>
     </div>
   );

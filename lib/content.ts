@@ -5,6 +5,7 @@ export const profile = {
   email: "saigram23@gmail.com",
   phone: "8688338390",
   linkedin: "https://www.linkedin.com/in/sairam-ganesh-neelam-81aa00282/",
+  resume: "/resume/SaiRam-Ganesh-Neelam-Resume.docx",
   summary:
     "Final-year B.Tech Mechanical Engineering (Honours) student at Gayatri Vidya Parishad College of Engineering (Autonomous), Visakhapatnam — Academic Topper, CGPA 9.32. One year of industry experience at UltraTech Cement Ltd. (Aditya Birla Group). Proven track record delivering measurable improvements in plant operations, leading teams, and publishing research. President of ISHRAE Student Chapter. Published author. Hosts a Bhagavad Gita podcast exploring Upanishadic philosophy.",
 };
@@ -67,6 +68,7 @@ export const projects = [
     description:
       "Full-stack Next.js/Firebase/Gemini AI platform letting field engineers across Cement, Steel, Power, and Oil & Gas post plant problems, share solutions, and earn real money for verified knowledge. Serves field engineers, junior engineers, researchers, and B.Tech students; includes machine-specific search and a credit reward system (1 pt = ₹1).",
     tags: ["Next.js", "Firebase", "Gemini AI"],
+    url: "https://indusolve--studio-7384096917-d1286.us-east4.hosted.app/",
   },
   {
     title: "Temple Automatic Pradakshina Counter",
@@ -139,22 +141,49 @@ export const research = [
   },
 ];
 
-export const leadership = {
-  role: "President, ISHRAE Student Chapter",
-  org: "GVP College of Engineering",
-  points: [
-    "Leading technical initiatives and academic events",
-    'Organised "AutoCAD Essentials for HVAC Design" training (Oct 2025) and "Building Load Design and Modulation" workshop (Feb 2026)',
-    "Facilitates communication between faculty coordinators and student teams",
-  ],
+export const leadershipOrg = {
+  name: "ISHRAE",
+  chapter: "Student Chapter, GVP College of Engineering",
+  tenure: "Full-time · 2 yrs 2 mos · Visakhapatnam, Andhra Pradesh, India",
 };
+
+export const leadership = [
+  {
+    role: "President",
+    period: "Aug 2026 – Present · 1 mo",
+    mode: "",
+    skill: "Team Leadership",
+    points: [
+      "Leading technical initiatives and academic events for the chapter",
+      'Organised "AutoCAD Essentials for HVAC Design" training (Oct 2025) and "Building Load Design and Modulation" workshop (Feb 2026)',
+      "Facilitates communication between faculty coordinators and student teams",
+    ],
+  },
+  {
+    role: "CWC Member",
+    period: "Jul 2025 – Jul 2026 · 1 yr 1 mo",
+    mode: "On-site",
+    skill: "Time Management",
+    points: ["Served on the Core Working Committee, coordinating chapter operations and event scheduling"],
+  },
+  {
+    role: "Volunteer",
+    period: "Jul 2024 – Aug 2025 · 1 yr 2 mos",
+    mode: "On-site",
+    skill: "Teamwork, Collaborative Problem Solving +1 skill",
+    points: ["Supported chapter events and technical sessions as a founding volunteer"],
+  },
+];
 
 export const writing = {
   book: {
     title: "Conversations in the Courtyard",
+    subtitle: "A Story of Eighteen Mantras",
     role: "Published Author",
     description:
       "A philosophical book in question-answer format exploring ancient wisdom through storytelling dialogue.",
+    cover: "/images/book-cover.jpg",
+    amazonUrl: "https://www.amazon.in/Conversations-courtyard-Story-Eighteen-Mantras-ebook/dp/B0GHSMYNP3",
   },
   podcast: {
     title: "Bhagavad Gita Podcast",
@@ -163,6 +192,7 @@ export const writing = {
     description:
       "A podcast series making Upanishadic philosophy accessible to modern audiences; led a 10-member content team (editors, screenplay writers, production workflow).",
     thumbnail: "/images/gita-podcast-thumbnail.jpg",
+    youtubeUrl: "https://www.youtube.com/results?search_query=geetha+tatavam",
   },
 };
 

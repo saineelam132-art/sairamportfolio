@@ -4,9 +4,9 @@ import Contact from "@/components/Contact";
 import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
+import JourneyRoad from "@/components/JourneyRoad";
 import Leadership from "@/components/Leadership";
 import Nav from "@/components/Nav";
-import PersistentBearing from "@/components/PersistentBearing";
 import Projects from "@/components/Projects";
 import Research from "@/components/Research";
 import Writing from "@/components/Writing";
@@ -21,7 +21,7 @@ export default function Home() {
         Skip to content
       </a>
       <Nav />
-      <PersistentBearing />
+      <JourneyRoad />
       <main id="main">
         <Hero />
         <About />
