@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    @apply bg-graphite-900 text-ink-100 font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-blueprint-500/30 text-ink-100;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-blueprint-400;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-graphite-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-graphite-600 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-blueprint-600;
+  }
+}
+
+@layer components {
+  .blueprint-bg {
+    background-color: theme("colors.graphite.900");
+    background-image:
+      linear-gradient(rgba(96, 165, 250, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(96, 165, 250, 0.07) 1px, transparent 1px),
+      linear-gradient(rgba(96, 165, 250, 0.11) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(96, 165, 250, 0.11) 1px, transparent 1px);
+    background-size:
+      24px 24px,
+      24px 24px,
+      120px 120px,
+      120px 120px;
+    background-position: -1px -1px;
+  }
+
+  .section-label {
+    @apply font-mono text-xs uppercase tracking-[0.25em] text-blueprint-400;
+  }
+
+  .spec-value {
+    @apply font-mono tabular-nums;
+  }
+
+  .container-portfolio {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-10;
+  }
+}
