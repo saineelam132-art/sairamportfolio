@@ -90,6 +90,18 @@ export default function JourneyRoad() {
     if (!pathRef.current || pathLength === 0) return 0;
     return pathRef.current.getPointAtLength(v * pathLength).y;
   });
+  const carRotate = useTransform(scrollYProgress, (v) => {
+    if (!pathRef.current || pathLength === 0) return 0;
+    const eps = 2 / pathLength;
+    const v1 = Math.max(0, Math.min(1, v - eps));
+    const v2 = Math.max(0, Math.min(1, v + eps));
+    const p1 = pathRef.current.getPointAtLength(v1 * pathLength);
+    const p2 = pathRef.current.getPointAtLength(v2 * pathLength);
+    const dx = p2.x - p1.x;
+    const dy = p2.y - p1.y;
+    if (Math.abs(dx) < 0.001 && Math.abs(dy) < 0.001) return 0;
+    return (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+  });
 
   return (
     <div
@@ -100,20 +112,40 @@ export default function JourneyRoad() {
       aria-label="Decorative road with a car marker that travels down it as you scroll, passing Experience, Projects, Research, Leadership and Writing"
     >
       <svg width={RAIL_WIDTH} height={height} className="overflow-visible">
-        <path d={pathD} stroke="#1b2430" strokeWidth={24} fill="none" strokeLinecap="round" />
-        <path d={pathD} stroke="#28323f" strokeWidth={19} fill="none" strokeLinecap="round" />
+        <defs>
+          <linearGradient id="asphalt" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#11161d" />
+            <stop offset="50%" stopColor="#262f3a" />
+            <stop offset="100%" stopColor="#11161d" />
+          </linearGradient>
+        </defs>
+
+        {/* soft ground shadow */}
+        <path d={pathD} stroke="#000" strokeWidth={30} fill="none" strokeLinecap="round" opacity={0.25} />
+        {/* asphalt bed */}
+        <path d={pathD} stroke="url(#asphalt)" strokeWidth={26} fill="none" strokeLinecap="round" />
+        {/* subtle road-surface highlight + inner shade for depth */}
+        <path d={pathD} stroke="#e8edf2" strokeWidth={24.5} fill="none" strokeLinecap="round" opacity={0.1} />
+        <path d={pathD} stroke="#070a0e" strokeWidth={21} fill="none" strokeLinecap="round" opacity={0.45} />
+        {/* white shoulder edges */}
+        <path d={pathD} stroke="#d8dee6" strokeWidth={26.5} fill="none" strokeLinecap="round" opacity={0.5} />
+        <path d={pathD} stroke="url(#asphalt)" strokeWidth={24} fill="none" strokeLinecap="round" />
+        {/* center dashed lane marking */}
         <path
           d={pathD}
-          stroke="#e3b688"
-          strokeWidth={1.5}
-          strokeDasharray="7 9"
+          stroke="#f5c86b"
+          strokeWidth={1.6}
+          strokeDasharray="6 8"
           fill="none"
-          opacity={0.55}
+          opacity={0.8}
         />
         <path ref={pathRef} d={pathD} fill="none" stroke="none" />
 
         {stops.map((s) => (
-          <circle key={s.id} cx={s.x} cy={s.y} r={5} fill="#0d1117" stroke="#60a5fa" strokeWidth={2} />
+          <g key={s.id}>
+            <circle cx={s.x} cy={s.y} r={6} fill="#0d1117" stroke="#60a5fa" strokeWidth={2} />
+            <circle cx={s.x} cy={s.y} r={2} fill="#60a5fa" />
+          </g>
         ))}
       </svg>
 
@@ -128,7 +160,7 @@ export default function JourneyRoad() {
       ))}
 
       {!prefersReducedMotion && pathLength > 0 && (
-        <motion.div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: carX, top: carY }}>
+        <motion.div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: carX, top: carY, rotate: carRotate }}>
           <CarIcon />
         </motion.div>
       )}

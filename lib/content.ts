@@ -192,7 +192,7 @@ export const writing = {
     description:
       "A podcast series making Upanishadic philosophy accessible to modern audiences; led a 10-member content team (editors, screenplay writers, production workflow).",
     thumbnail: "/images/gita-podcast-thumbnail.jpg",
-    youtubeUrl: "https://www.youtube.com/results?search_query=geetha+tatavam",
+    youtubeUrl: "https://www.youtube.com/watch?v=Xl_vZJLjLMw&t=157s",
   },
 };
 
