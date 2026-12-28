@@ -19,14 +19,18 @@ export default function Writing() {
 
         <div className="grid gap-5 sm:grid-cols-2">
           <Reveal>
-            <div className="flex h-full flex-col border border-graphite-600 bg-graphite-800/40 p-6 sm:p-8">
-              <div className="relative mb-4 aspect-[3/4] w-full max-w-[200px] overflow-hidden border border-graphite-600 bg-graphite-900">
+            <div className="group flex h-full flex-col border border-graphite-600 bg-graphite-800/40 p-6 sm:p-8 transition-colors hover:border-graphite-500">
+              <div className="relative mb-4 aspect-[3/4] w-full max-w-[200px] overflow-hidden border border-graphite-600 bg-graphite-900 shadow-[0_20px_40px_-12px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:-translate-y-0.5">
                 <Image
                   src={writing.book.cover}
                   alt={`${writing.book.title} — book cover`}
                   fill
                   sizes="200px"
                   className="object-cover"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-graphite-950/50 via-transparent to-transparent"
+                  aria-hidden="true"
                 />
               </div>
               <BookOpen className="h-6 w-6 text-blueprint-400" aria-hidden="true" />
@@ -52,14 +56,18 @@ export default function Writing() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="flex h-full flex-col border border-graphite-600 bg-graphite-800/40 p-6 sm:p-8">
-              <div className="relative mb-4 aspect-video w-full overflow-hidden border border-graphite-600 bg-graphite-900">
+            <div className="group flex h-full flex-col border border-graphite-600 bg-graphite-800/40 p-6 sm:p-8 transition-colors hover:border-graphite-500">
+              <div className="relative mb-4 aspect-video w-full overflow-hidden border border-graphite-600 bg-graphite-900 shadow-[0_20px_40px_-12px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:-translate-y-0.5">
                 <Image
                   src={writing.podcast.thumbnail}
                   alt={`${writing.podcast.title} thumbnail — ${writing.podcast.channel}`}
                   fill
                   sizes="(min-width: 640px) 480px, 90vw"
                   className="object-cover"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-graphite-950/40 via-transparent to-transparent"
+                  aria-hidden="true"
                 />
               </div>
               <Mic className="h-6 w-6 text-blueprint-400" aria-hidden="true" />

@@ -64,7 +64,8 @@ export default function Hero() {
           </div>
 
           <div className="relative mx-auto w-full max-w-xs lg:max-w-sm">
-            <div className="relative aspect-[4/5] w-full overflow-hidden border border-graphite-600 bg-graphite-800">
+            <div className="absolute -inset-4 -z-10 bg-blueprint-500/10 blur-3xl" aria-hidden="true" />
+            <div className="relative aspect-[4/5] w-full overflow-hidden border border-graphite-600 bg-graphite-800 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.65)]">
               <span className="pointer-events-none absolute left-0 top-0 z-10 h-5 w-5 border-l-2 border-t-2 border-blueprint-400/70" />
               <span className="pointer-events-none absolute bottom-0 right-0 z-10 h-5 w-5 border-b-2 border-r-2 border-blueprint-400/70" />
               <Image
@@ -74,6 +75,14 @@ export default function Hero() {
                 sizes="(min-width: 1024px) 384px, 320px"
                 className="object-cover"
                 priority
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(5,8,14,0.55)_100%)]"
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-graphite-950/70 via-transparent to-blueprint-400/5"
+                aria-hidden="true"
               />
             </div>
             <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-graphite-500">
